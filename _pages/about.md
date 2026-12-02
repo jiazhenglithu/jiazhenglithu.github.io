@@ -15,15 +15,14 @@ My preferred email: <Foreverlasting1202@outlook.com>.
 
 I welcome any opportunity to connect and exchange ideas with you!
 
-<h2 id="research-interest" class="section-title">Research Interest</h2>
-My research focuses on machine learning, both on the theoretical and empirical sides. On the theoretical side, I enjoy conducting various experiments and constructing appropriate and realistic theoretical frameworks based on the results. On the empirical side, I have hands-on experience with supervised fine-tuning of large-scale LLMs and reinforcement learning. Recently, I have been particularly interested in the optimization aspect of LLM pre-training and the RL aspect of post-training.
+<h2 id="research-interest" class="section-title">Research Interests</h2>
+My research focuses on large language models (LLMs), from both theoretical and empirical perspectives. I am particularly interested in making pre-training more efficient through better use of data and improved model architectures. I aim to connect empirical findings with theoretical insights to better understand and improve LLM training.
 
-I have worked on topics including:
-- Scalable Model Merging. 
-- Optimization Algorithm for LLM.
-- Training Dynamics of Neural Networks.
-- Reasoning Large Language Model.
-- Multi turn Agent.
+My current interests include:
+- Data Efficiency.
+- Optimization.
+- Architecture.
+- Unified Training for LLMs: jointly designing data and learning-rate schedules across multiple stages of pre-training and post-training.
 
 
 <h2 id="experiences" class="section-title">Experiences</h2>
