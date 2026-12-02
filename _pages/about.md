@@ -27,7 +27,7 @@ I have worked on topics including:
 
 
 <h2 id="experiences" class="section-title">Experiences</h2>
-**Alibaba Qwen** (Nov. 2026 – Present)<br>
+**Qwen, Alibaba** (Nov. 2026 – Present)<br>
 *Research Intern, LLM Pre-training*<br>
 Advisor: Bo Zheng
 
