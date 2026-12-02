@@ -19,10 +19,10 @@ I welcome any opportunity to connect and exchange ideas with you!
 My research focuses on large language models (LLMs), from both theoretical and empirical perspectives. I am particularly interested in making pre-training more efficient through better use of data and improved model architectures. I aim to connect empirical findings with theoretical insights to better understand and improve LLM training.
 
 My current interests include:
-- Data Efficiency.
-- Optimization.
-- Architecture.
-- Unified Training for LLMs: jointly designing data and learning-rate schedules across multiple stages of pre-training and post-training.
+- Data Efficiency: data mixing and other approaches to making better use of training data.
+- Optimization and Training Dynamics.
+- Architecture: attention mechanisms and mixture-of-experts models.
+- Unified Training: jointly designing data and learning-rate schedules across multiple stages of pre-training and post-training.
 
 
 <h2 id="experiences" class="section-title">Experiences</h2>
