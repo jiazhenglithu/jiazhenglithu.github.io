@@ -1,9 +1,8 @@
 ---
+layout: single
 permalink: /musings/
-title: "Musings"
-author_profile: true
+title: Musings
+section: musings
+description: Jiazheng Li’s personal notes on doing research.
 ---
-
-{% for post in site.musings reversed %}
-  {% include archive-single.html %}
-{% endfor %}
+{% include musings.html %}

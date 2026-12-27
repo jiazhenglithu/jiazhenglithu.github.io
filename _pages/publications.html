@@ -1,20 +1,9 @@
 ---
-layout: archive
-title: "Publications"
+layout: single
+title: Publication archive
 permalink: /publications/
-author_profile: true
+section: publications
+description: Papers and preprints by Jiazheng Li, with abstracts, arXiv links and code.
 ---
-
-{% if site.author.googlescholar %}
-  <div class="wordwrap">You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.</div>
-{% endif %}
-
-{% include base_path %}
-
-{% assign publications = site.publications | sort: "date" | reverse %}
-{% for post in publications %}
-  {% include archive-single.html %}
-{% endfor %}
-
-
-
+<p>See also <a href="{{ site.author.googlescholar | escape }}">Google Scholar</a>.</p>
+{% include papers.html %}

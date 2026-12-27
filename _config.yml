@@ -142,6 +142,9 @@ exclude:
   - assets/js/_main.js
   - assets/js/plugins
   - assets/js/vendor
+  - EN
+  - agent.md
+  - memory.md
   - Gemfile
   - local
   - log

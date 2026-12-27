@@ -1,0 +1,47 @@
+{% assign paper = include.paper %}
+{% assign venue = paper.venue | split: ', ' %}
+<div class="row">
+  {% if include.detail %}
+    <h1>{{ paper.title | escape }}</h1>
+  {% else %}
+    <h3><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></h3>
+  {% endif %}
+  <div class="venue">
+    {% if include.group == 'preprints' %}
+      <span class="stamp preprint">{% if paper.arxiv %}arXiv{% else %}Preprint{% endif %} · {{ paper.date | date: '%b %Y' }}</span>
+    {% else %}
+      <span class="stamp">{{ venue.first | escape }} {{ paper.date | date: '%Y' }}</span>
+      {% if venue.size > 1 %}<span class="format{% if venue.last == 'Spotlight' %} notable{% endif %}">{{ venue.last | escape }}</span>{% endif %}
+    {% endif %}
+  </div>
+</div>
+<p class="authors">
+  {%- for author in paper.authors -%}
+    {%- assign link = author.url -%}
+    {%- if site.data.inactive contains link -%}{%- assign link = nil -%}{%- endif -%}
+    <span>
+      {%- if author.highlight -%}
+        <strong>{{ author.name | escape }}</strong>
+      {%- elsif link -%}
+        <a href="{{ link | escape }}">{{ author.name | escape }}</a>
+      {%- else -%}
+        {{ author.name | escape }}
+      {%- endif -%}
+      {% unless forloop.last %},{% endunless -%}
+    </span>{% unless forloop.last %}&#32;{% endunless %}
+  {%- endfor -%}
+</p>
+<div class="resources">
+  {% if paper.arxiv %}<a href="{{ paper.arxiv }}"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>arXiv</a>{% endif %}
+  {% if paper.paperurl %}<a href="{{ paper.paperurl }}">PDF</a>{% endif %}
+  {% if paper.code %}<a href="{{ paper.code }}"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>Code</a>{% endif %}
+  {% if paper.slides %}<a href="{{ paper.slides }}">Slides</a>{% endif %}
+  {% unless include.detail %}
+    {% if paper.abstract %}
+      <details>
+        <summary>Abstract <svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        <p>{{ paper.abstract | escape }}</p>
+      </details>
+    {% endif %}
+  {% endunless %}
+</div>

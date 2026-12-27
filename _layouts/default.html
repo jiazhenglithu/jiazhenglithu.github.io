@@ -1,31 +1,59 @@
----
-layout: compress
----
-
-{% include base_path %}
-
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
+<html lang="{{ site.locale | default: 'en' }}" id="top">
   <head>
-    {% include head.html %}
-    {% include head/custom.html %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% capture title %}{% unless page.url == '/' %}{{ page.title }} · {% endunless %}{{ site.title }}{% endcapture %}
+    {% assign description = page.description | default: page.abstract | default: page.excerpt | default: site.author.bio | strip_html | strip_newlines | truncate: 160 %}
+    <title>{{ title | escape }}</title>
+    <meta name="description" content="{{ description | escape }}">
+    <meta property="og:title" content="{{ title | escape }}">
+    <meta property="og:description" content="{{ description | escape }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="icon" type="image/svg+xml" href="{{ '/images/favicon.svg' | relative_url }}">
+    <link rel="alternate" type="application/atom+xml" title="{{ site.title }} Feed" href="{{ '/feed.xml' | relative_url }}">
+    <script>
+      document.documentElement.classList.add('js');
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="{{ '/assets/css/folio.css' | relative_url }}">
+    <script defer src="{{ '/assets/js/folio.js' | relative_url }}"></script>
   </head>
-
   <body>
-
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
-
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
-    {% include scripts.html %}
-
+    <a href="#main" class="skip">Skip to content</a>
+    {% include icons.html %}
+    <header class="masthead">
+      <div class="wrap bar">
+        <a class="wordmark" href="{{ '/#about' | relative_url }}">{{ site.title }}</a>
+        <nav aria-label="Main" id="navigation">
+          {% assign current_section = page.section | default: page.collection %}
+          {% if page.collection == 'publications' %}
+            {% capture current_section %}{% include paper-section.html paper=page %}{% endcapture %}
+          {% endif %}
+          {% for item in site.data.navigation.main %}
+            {% assign section = item.url | split: '#' | last %}
+            <a href="{{ item.url | relative_url }}"{% if item.url contains '#' %} data-section="{{ section }}"{% endif %}{% if current_section == section %} aria-current="location"{% endif %}>{{ item.title }}{% if item.url contains '.pdf' %}<svg class="icon" aria-hidden="true"><use href="#external"/></svg>{% endif %}</a>
+          {% endfor %}
+        </nav>
+        <button class="switch js-only" type="button" aria-label="Dark mode" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#moon"/></svg>
+        </button>
+        <button class="menu js-only" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navigation">
+          <svg class="icon" aria-hidden="true"><use href="#bars"/></svg>
+        </button>
+      </div>
+    </header>
+    <main class="wrap" id="main" tabindex="-1">
+      {{ content }}
+    </main>
+    <footer class="wrap footer">
+      <span>© {{ site.time | date: '%Y' }} {{ site.name }} · {{ site.author.location }}</span>
+      <a class="archive-link" href="{{ '/publications/' | relative_url }}">Publication archive</a>
+      <a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#up"/></svg></a>
+    </footer>
   </body>
 </html>

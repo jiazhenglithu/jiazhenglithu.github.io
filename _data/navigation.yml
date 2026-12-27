@@ -1,13 +1,17 @@
 main:
-  - title: "Research Interests"
+  - title: About
+    url: /#about
+  - title: Research
     url: /#research-interest
-  - title: "Experiences"
-    url: /#experiences
-  - title: "Publications"
+  - title: Preprints
+    url: /#preprints
+  - title: Publications
     url: /#publications
-  - title: "Projects"
+  - title: Experience
+    url: /#experiences
+  - title: Projects
     url: /#projects
-  - title: "Musings"
-    url: /musings/
-  - title: "CV"
-    url: https://jiazhenglithu.github.io/files/main.pdf
+  - title: Musings
+    url: /#musings
+  - title: CV
+    url: /files/main.pdf

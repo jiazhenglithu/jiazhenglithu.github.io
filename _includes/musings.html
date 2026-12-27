@@ -1,0 +1,11 @@
+{% assign notes = site.musings | sort: 'date' | reverse %}
+{% if page.url == '/' %}{% assign heading = 'h3' %}{% else %}{% assign heading = 'h2' %}{% endif %}
+{% for note in notes %}
+  <article class="entry">
+    <div class="row">
+      <{{ heading }}><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></{{ heading }}>
+      <time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: '%b %-d, %Y' }}</time>
+    </div>
+    <p>{{ note.excerpt | strip_html | strip | escape }}</p>
+  </article>
+{% endfor %}

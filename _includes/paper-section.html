@@ -1,0 +1,2 @@
+{%- assign paper_venue = include.paper.venue | downcase -%}
+{%- if paper_venue contains 'preprint' -%}preprints{%- else -%}publications{%- endif -%}

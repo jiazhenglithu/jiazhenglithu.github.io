@@ -1,6 +1,6 @@
 # Jiazheng Li - Personal Academic Homepage
 
-Personal academic homepage for Jiazheng Li, built with [Academic Pages](https://github.com/academicpages/academicpages.github.io) (Jekyll).
+Personal academic homepage for Jiazheng Li, built with Jekyll and adapted from [Academic Pages](https://github.com/academicpages/academicpages.github.io).
 
 **Live site:** https://jiazhenglithu.github.io
 
@@ -9,17 +9,22 @@ Personal academic homepage for Jiazheng Li, built with [Academic Pages](https://
 ```
 ├── _config.yml          # Site configuration
 ├── _data/               # Navigation and UI text data
-├── _includes/           # Reusable HTML partials (header, footer, author profile, etc.)
+├── _includes/           # Shared paper lists, musings and icons
 ├── _layouts/            # Page layout templates
-├── _pages/              # Site pages (about, publications, 404)
+├── _pages/              # Homepage, paper archive, musings and 404
+├── _musings/            # Research notes
 ├── _publications/       # Publication entries
 ├── _sass/               # SCSS stylesheets
 ├── assets/              # CSS, JS, fonts
 ├── files/               # Downloadable files (CV PDF)
 ├── images/              # Avatar and favicon images
 ├── Gemfile              # Ruby dependencies
-└── package.json         # Node.js dependencies (for JS build)
+└── package.json         # Legacy theme tooling
 ```
+
+Edit the homepage in `_pages/about.md` and its navigation in `_data/navigation.yml`. The homepage and paper archive use `_includes/papers.html`. Entries with `preprint` in the `venue` field appear under Preprints. All other entries appear under Publications. The First author filter in each section checks whether the first author has `highlight: true`.
+
+Edit `_sass/_folio.scss` for the layout and typography. Jekyll compiles it through `assets/css/folio.scss`. The site loads `assets/js/folio.js` directly.
 
 ## Local Development
 
@@ -30,12 +35,12 @@ bundle install
 # Start dev server (auto-reload on changes)
 bundle exec jekyll serve -l -H localhost
 
-# Rebuild frontend JS (only if modifying JS source)
-npm run build:js
+# Build the production site
+JEKYLL_ENV=production bundle exec jekyll build --safe
 ```
 
-Note: changes to `_config.yml` require restarting the server.
+Restart the server after changing `_config.yml`.
 
 ## Deployment
 
-Automatically built and deployed via GitHub Pages on push to the main branch.
+GitHub Pages builds and deploys the site from the `master` branch.

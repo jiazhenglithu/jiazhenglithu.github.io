@@ -1,0 +1,20 @@
+{% assign papers = site.publications | sort: 'date' | reverse %}
+{% assign groups = 'preprints,publications' | split: ',' %}
+{% for group in groups %}
+<section id="{{ group }}">
+  <div class="section-head">
+    <h2>{{ group | capitalize }}</h2>
+    <div class="filters js-only" role="group" aria-label="Filter {{ group }}">
+      <button type="button" aria-pressed="true" data-filter="all">All</button>
+      <button type="button" aria-pressed="false" data-filter="first">First author</button>
+    </div>
+  </div>
+  {% for work in papers %}
+    {% capture work_group %}{% include paper-section.html paper=work %}{% endcapture %}
+    {% unless work_group == group %}{% continue %}{% endunless %}
+    <article class="entry paper" data-first="{{ work.authors.first.highlight | default: false }}">
+      {% include paper.html paper=work group=group %}
+    </article>
+  {% endfor %}
+</section>
+{% endfor %}
