@@ -253,6 +253,7 @@ nav {
 }
 .contacts { grid-column: 2; align-self: start; margin-top: .8rem; }
 .bio { margin-top: 2.55rem; }
+.bio a[href="#experiences"] { white-space: nowrap; }
 .email {
   display: inline-flex;
   align-items: center;

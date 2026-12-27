@@ -28,7 +28,7 @@ redirect_from:
   </header>
   <section class="bio" aria-labelledby="biography">
     <h2 id="biography">Biography</h2>
-    <p>I’m a second-year Ph.D. student advised by <a href="https://scholar.google.com/citations?user=8NudxYsAAAAJ&amp;hl=en&amp;oi=ao">Prof. Jingzhao Zhang</a>. As a research intern at <a href="#experiences">Qwen, Alibaba</a>, I study architectures and training methods for large language models (LLMs).</p>
+    <p>I’m a second-year Ph.D. student advised by <a href="https://scholar.google.com/citations?user=8NudxYsAAAAJ&amp;hl=en&amp;oi=ao">Prof. Jingzhao Zhang</a>. As a research intern at <a href="#experiences">Alibaba, Qwen</a>, I study architectures and training methods for large language models (LLMs).</p>
     <p>I’d love to hear your ideas or feedback. You can reach me at <span class="email"><a href="mailto:{{ email }}">{{ email }}</a>.<button class="copy js-only" aria-label="Copy email address" title="Copy email address" type="button"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button><span class="feedback" role="status"></span></span></p>
   </section>
 </div>
@@ -50,7 +50,7 @@ I use theory and experiments to study how to make LLM pre-training more efficien
 <section id="experiences">
   <h2>Experience</h2>
   <article class="entry">
-    <div class="row"><h3>Qwen, Alibaba</h3><span class="period">Nov 2026 – Present</span></div>
+    <div class="row"><h3>Alibaba, Qwen</h3><span class="period">Nov 2026 – Present</span></div>
     <p class="position">Research Intern, LLM Pre-training <span>Advised by Bo Zheng</span></p>
     <ul>
       <li>Research on LLM architectures and training methods.</li>

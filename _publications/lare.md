@@ -4,6 +4,7 @@ collection: publications
 date: 2026-10-23
 venue: 'arXiv preprint'
 arxiv: https://arxiv.org/abs/2610.32141
+blog: "https://training.farm/en/blog/lare/#article-top"
 authors:
   - name: "Jiazheng Li"
     url: "https://jiazhenglithu.github.io"

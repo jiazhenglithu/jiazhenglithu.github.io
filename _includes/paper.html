@@ -34,6 +34,7 @@
 <div class="resources">
   {% if paper.arxiv %}<a href="{{ paper.arxiv }}"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>arXiv</a>{% endif %}
   {% if paper.paperurl %}<a href="{{ paper.paperurl }}">PDF</a>{% endif %}
+  {% if paper.blog %}<a href="{{ paper.blog | escape }}"><svg class="icon" aria-hidden="true"><use href="#external"/></svg>Blog</a>{% endif %}
   {% if paper.code %}<a href="{{ paper.code }}"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>Code</a>{% endif %}
   {% if paper.slides %}<a href="{{ paper.slides }}">Slides</a>{% endif %}
   {% unless include.detail %}

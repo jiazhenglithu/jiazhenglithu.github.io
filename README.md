@@ -24,6 +24,8 @@ Personal academic homepage for Jiazheng Li, built with Jekyll and adapted from [
 
 Edit the homepage in `_pages/about.md` and its navigation in `_data/navigation.yml`. The homepage and paper archive use `_includes/papers.html`. Entries with `preprint` in the `venue` field appear under Preprints. All other entries appear under Publications. The First author filter in each section checks whether the first author has `highlight: true`.
 
+To link a blog post about a paper, add its URL as a quoted `blog` field in the paper’s front matter. The Blog link appears on the homepage, in the archive and on the paper’s detail page.
+
 Edit `_sass/_folio.scss` for the layout and typography. Jekyll compiles it through `assets/css/folio.scss`. The site loads `assets/js/folio.js` directly.
 
 ## Local Development
